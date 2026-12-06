@@ -68,3 +68,5 @@ mean and standard deviation. All features are cached once as float16 (`cache/fea
 | AST hears only 0–8 kHz (16 kHz audio) | measured: accuracy by share of the clip's power above 8 kHz (EVALUATION.md) |
 | Curated clips: always one animal, no empty or noisy recordings | stated as a limitation; the app warns when the top probability is low |
 | Possible label noise (White-beaked / White-sided dolphin) | conflicting clips removed; cannot be verified while WHOI is offline |
+| One clip silent in its first 5.12 s (`SpermWhale/1962/62031002.wav`, sound starts at 7.1 s) | the feature cache marks it unusable (`ok` column); it is in the training sets only and is left out there, with a log message. A test clip without features would stop the evaluation. |
+| Sample rate as a shortcut (e.g. the only gray whale training tape is 640 Hz–2 kHz) | not removed; shown as a failure case in EVALUATION.md |
