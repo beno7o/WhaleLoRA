@@ -55,9 +55,15 @@ def shorten_input(model: ASTForAudioClassification, frames: int = config.MAX_FRA
 
 def build_ast(classes: list[str], base: str = config.BASE_MODEL) -> ASTForAudioClassification:
     """Pre-trained AST with a new, randomly initialised head for `classes`, input 5.12 s."""
-    model = ASTForAudioClassification.from_pretrained(
-        base, num_labels=len(classes), id2label=dict(enumerate(classes)),
-        label2id={c: i for i, c in enumerate(classes)}, ignore_mismatched_sizes=True)
+    from transformers.utils import logging as hf_logging
+    level = hf_logging.get_verbosity()
+    hf_logging.set_verbosity_error()  # the head's size mismatch is intended: hide the load report about it
+    try:
+        model = ASTForAudioClassification.from_pretrained(
+            base, num_labels=len(classes), id2label=dict(enumerate(classes)),
+            label2id={c: i for i, c in enumerate(classes)}, ignore_mismatched_sizes=True)
+    finally:
+        hf_logging.set_verbosity(level)
     return shorten_input(model)
 
 
