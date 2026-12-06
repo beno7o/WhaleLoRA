@@ -75,6 +75,9 @@ adapter is 1.3 MB, but it needs the 346 MB base model); train one as below.
 
 ## Reproduce the results
 
+After the download and the feature cache, `bash scripts/run_experiments.sh` runs every experiment below
+in order (about 3.5 h on an RTX 5050 laptop GPU). Step by step:
+
 ```bash
 python scripts/download_watkins.py               # 6.7 GB audio → $WATKINS_ROOT/raw (or --check-only)
 python -m src.data --build-cache                 # 14,098 clips → 512×128 log-mel features, a few minutes
@@ -83,7 +86,7 @@ python -m src.train --split grouped --method lora --seed 42    # also seeds 43, 
 python -m src.train --split grouped --method full --seed 42    # ablation
 python -m src.evaluate models/frozen_grouped models/lora_grouped_s42 models/lora_grouped_s43 models/lora_grouped_s44 models/full_grouped_s42 --cpu-latency 50
 python -m src.analysis --split grouped           # intervals, failure cases, figures → results/
-# contrast on the other splits (frozen + LoRA seed 42 each): SPLIT=main or SPLIT=session
+# contrast on the other splits: frozen + LoRA seed 42 on main (and the same with session)
 python -m src.baseline_frozen --split main && python -m src.train --split main --method lora --seed 42
 python -m src.evaluate models/frozen_main models/lora_main_s42 --latency 0 && python -m src.analysis --split main
 mlflow ui --backend-store-uri sqlite:///mlflow.db   # browse every training run
@@ -105,6 +108,7 @@ pytest
 | `scripts/download_watkins.py` | audio download and check |
 | `data/splits/`, `data/reference_onlab/` | split CSVs and önlab reference predictions |
 | `results/` | metrics, predictions, figures of every evaluated model |
+| `logs/` | console output of every experiment run |
 | [DATA.md](DATA.md), [EVALUATION.md](EVALUATION.md), [AI_USAGE.md](AI_USAGE.md), [VIDEO.md](VIDEO.md) | required documents |
 | [specification.md](specification.md) | the approved specification (changes listed below) |
 

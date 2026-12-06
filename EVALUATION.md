@@ -248,7 +248,7 @@ for every model. So the 16 kHz input costs accuracy on specific tapes (case 3), 
 ## Reproduce
 
 ```bash
-bash scripts/run_experiments.sh          # grouped split: all models, evaluation, analysis
+bash scripts/run_experiments.sh          # all models and splits, evaluation, analysis (about 3.5 h)
 ```
 
 Outputs: `results/summary.csv` (one row per run), `results/<run>/` (metrics, predictions, confusion
