@@ -6,7 +6,7 @@
 | --- | --- | --- | --- |
 | Watkins Marine Mammal Sound Database ("all cuts"), Woods Hole Oceanographic Institution | official: https://whoicf2.whoi.edu/science/B/whalesounds/ (offline for maintenance since about late 2025); copy used: https://archive.org/details/watkins-marine-mammal-sound-database-full-cuts | WHOI: free for personal and academic, non-commercial use, with credit; no reposting on other sites | 6.69 GB zip, 15,248 WAV clips, 54 species folders |
 | Pre-trained AST, `MIT/ast-finetuned-audioset-10-10-0.4593` | https://huggingface.co/MIT/ast-finetuned-audioset-10-10-0.4593 | BSD-3-Clause | 346 MB |
-| Cleaned split CSVs and reference predictions | from my önlab project: https://github.com/beno7o/Deep-Learning-for-Generalizable-Cetacean-Bioacoustic-Monitoring | own work | 4 MB (committed) |
+| Cleaned split CSVs and reference predictions | from my önlab project: https://github.com/beno7o/Deep-Learning-for-Generalizable-Cetacean-Bioacoustic-Monitoring | own work | 7 MB (committed) |
 
 Credit: *Watkins Marine Mammal Sound Database, Woods Hole Oceanographic Institution and the New Bedford
 Whaling Museum.* The audio is used for academic work only and is **not** committed or redistributed:
@@ -63,7 +63,7 @@ mean and standard deviation. All features are cached once as float16 (`cache/fea
 | Issue | Handling |
 | --- | --- |
 | Leakage between clips of one recording | grouped split as the main test; main split reported only as a contrast |
-| Class imbalance (15 to 1,000+ clips per species) | balanced class weights in the loss and the probe; macro-F1 as the main metric |
+| Class imbalance (22 to 2,644 clips per species in the grouped split) | balanced class weights in the loss and the probe; macro-F1 as the main metric |
 | Small, noisy val / test sets (often one recording per species) | 3 training seeds; 95 % intervals from resampling whole test recordings; paired differences |
 | AST hears only 0–8 kHz (16 kHz audio) | measured: accuracy by share of the clip's power above 8 kHz (EVALUATION.md) |
 | Curated clips: always one animal, no empty or noisy recordings | stated as a limitation; the app warns when the top probability is low |

@@ -69,6 +69,7 @@ def build_cache(workers: int = 6) -> None:
                 failed.append(r)
     out.flush()
     clips["row"] = np.arange(len(clips))
+    clips["ok"] = ~clips.path.isin([p for p, _ in failed])  # e.g. first 5.12 s all zeros: left out of training
     clips.to_csv(config.FEATURE_CACHE / "index.csv", index=False)
     print(f"cached {len(clips) - len(failed)} clips in {config.FEATURE_CACHE}; failed: {len(failed)}")
     for p, msg in failed[:20]:
@@ -82,7 +83,9 @@ class FeatureCache:
         idx_path = config.FEATURE_CACHE / "index.csv"
         if not idx_path.exists():
             raise FileNotFoundError(f"No feature cache in {config.FEATURE_CACHE}. Run: python -m src.data --build-cache")
-        self.index = pd.read_csv(idx_path).set_index("filename")["row"]
+        idx = pd.read_csv(idx_path).set_index("filename")
+        self.index = idx["row"]
+        self.unusable = set(idx.index[~idx["ok"]]) if "ok" in idx else set()
         self.features = np.load(config.FEATURE_CACHE / "features.npy", mmap_mode="r")
 
     def get(self, filenames) -> np.ndarray:
@@ -98,6 +101,13 @@ class ClipDataset(Dataset):
 
     def __init__(self, split: str, part: str, classes: list[str], cache: FeatureCache):
         df = read_split(split, part)
+        bad = df.filename.isin(cache.unusable)
+        if bad.any():
+            if part == "test":
+                raise ValueError(f"test clips without features: {list(df.filename[bad])}")
+            print(f"{split}/{part}: leaving out {int(bad.sum())} clip(s) whose first 5.12 s are silent: "
+                  f"{list(df.filename[bad])}")
+            df = df[~bad]
         self.df = df.reset_index(drop=True)
         self.filenames = list(df.filename)
         self.labels = torch.tensor([classes.index(c) for c in df.category])
