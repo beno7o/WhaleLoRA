@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+
+# data, caches and model weights stay local (see DATA.md / README.md)
+data/watkins/
+cache/
+models/
+mlflow.db
+mlruns/
+mlartifacts/
+results/*/probs.npy
+
+.vscode/
+.idea/
