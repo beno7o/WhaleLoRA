@@ -1,0 +1,32 @@
+{
+  "run": "lora_grouped_s43",
+  "kind": "lora",
+  "split": "grouped",
+  "seed": 43,
+  "n_test": 2057,
+  "n_classes": 34,
+  "accuracy": 0.754982984929509,
+  "f1_macro": 0.4894965522107295,
+  "precision_macro": 0.5141630252581445,
+  "recall_macro": 0.507964798069306,
+  "best_val_f1_macro": 0.33587382569455165,
+  "trainable_params": 322594,
+  "train_minutes": 31.637138926982878,
+  "peak_gpu_mb": 3181.451171875,
+  "latency_cuda": {
+    "n": 200,
+    "median_ms": 20.970999961718917,
+    "p95_ms": 31.354999967152242,
+    "median_load_ms": 1.7647499917075038,
+    "median_features_ms": 1.5136500005610287,
+    "median_model_ms": 16.854399989824742
+  },
+  "latency_cpu": {
+    "n": 50,
+    "median_ms": 249.57694998010993,
+    "p95_ms": 590.287729975534,
+    "median_load_ms": 2.29564995970577,
+    "median_features_ms": 1.6463000210933387,
+    "median_model_ms": 245.72240002453327
+  }
+}

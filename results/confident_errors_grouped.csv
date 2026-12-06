@@ -1,0 +1,13 @@
+filename,recording,y_true,y_pred,prob_max,prob_true,correct,sample_rate,duration_sec
+5801100G.wav,58011,StripedDolphin,SpermWhale,0.9999728,6.2859923e-10,False,60600,0.8951155115511551
+79004007.wav,79004,White_sidedDolphin,Grampus_Risso_sDolphin,0.99996626,5.255246e-06,False,148100,1.253801485482782
+93001002.wav,93001,SpermWhale,PantropicalSpottedDolphin,0.99996114,1.7329874e-06,False,81600,10.281948529411764
+61024007.wav,61024,StripedDolphin,CommonDolphin,0.99996006,2.6688178e-05,False,81920,1.41796875
+6102900C.wav,61029,StripedDolphin,CommonDolphin,0.99995863,9.223174e-06,False,81920,1.41796875
+7900400D.wav,79004,White_sidedDolphin,Grampus_Risso_sDolphin,0.99993837,5.6497644e-05,False,148100,3.7204321404456446
+9400900A.wav,94009,Short_Finned(Pacific)PilotWhale,PantropicalSpottedDolphin,0.99992037,7.2958514e-06,False,80000,0.6749125
+99002009.wav,99002,GrayWhale,HumpbackWhale,0.9999169,6.012218e-07,False,3400,3.011764705882353
+61024003.wav,61024,StripedDolphin,CommonDolphin,0.99990916,4.133335e-05,False,81920,1.41796875
+9300100H.wav,93001,PantropicalSpottedDolphin,White_beakedDolphin,0.99989784,5.649535e-05,False,60600,0.273003300330033
+9300100I.wav,93001,PantropicalSpottedDolphin,White_beakedDolphin,0.9998586,3.2188822e-05,False,60600,0.273003300330033
+6804000R.wav,68040,Narwhal,White_beakedDolphin,0.9998579,3.3330608e-07,False,60600,1.3541914191419142

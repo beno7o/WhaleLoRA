@@ -1,0 +1,32 @@
+[transformers] You passed `num_labels=44` which is incompatible to the `id2label` map of length `527`.
+main/train: leaving out 1 clip(s) whose first 5.12 s are silent: ['62031002.wav']
+Loading weights:   0%|          | 0/203 [00:00<?, ?it/s]Loading weights:  15%|█▌        | 31/203 [00:00<00:00, 307.16it/s]Loading weights:  32%|███▏      | 64/203 [00:00<00:00, 316.83it/s]Loading weights: 100%|██████████| 203/203 [00:00<00:00, 715.02it/s]
+[transformers] [1mASTForAudioClassification LOAD REPORT[0m from: MIT/ast-finetuned-audioset-10-10-0.4593
+Key                     | Status   |                                                                                          
+------------------------+----------+------------------------------------------------------------------------------------------
+classifier.dense.weight | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([527, 768]) vs model:torch.Size([44, 768])
+classifier.dense.bias   | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([527]) vs model:torch.Size([44])          
+
+Notes:
+- MISMATCH:	ckpt weights were loaded, but they did not match the original empty weight shapes.
+2026/12/06 19:44:27 INFO mlflow.agent.hint: Load the `mlflow-trace-instrumentation` skill at C:\WORK&UNI\Master\AI Technologies\Homework\repo\.venv\Lib\site-packages\mlflow\assistant\skills\mlflow-trace-instrumentation\SKILL.md before writing any tracing code; it ships with this MLflow install. Set MLFLOW_DISABLE_AGENT_HINT=1 to silence this.
+lora_main_s42: 44 classes, train 9867, val 2115, trainable 330,284 of 86,082,904 parameters (0.38 %)
+epoch  1  train_loss 1.812  val_loss 0.543  val_acc 0.832  val_f1 0.719  (212 s)
+epoch  2  train_loss 0.401  val_loss 0.296  val_acc 0.915  val_f1 0.859  (208 s)
+epoch  3  train_loss 0.155  val_loss 0.200  val_acc 0.947  val_f1 0.890  (208 s)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+epoch  4  train_loss 0.069  val_loss 0.159  val_acc 0.960  val_f1 0.928  (209 s)
+epoch  5  train_loss 0.022  val_loss 0.126  val_acc 0.968  val_f1 0.929  (209 s)
+epoch  6  train_loss 0.009  val_loss 0.088  val_acc 0.980  val_f1 0.951  (208 s)
+epoch  7  train_loss 0.001  val_loss 0.078  val_acc 0.981  val_f1 0.957  (208 s)
+epoch  8  train_loss 0.001  val_loss 0.077  val_acc 0.982  val_f1 0.953  (209 s)
+epoch  9  train_loss 0.000  val_loss 0.076  val_acc 0.983  val_f1 0.953  (208 s)
+epoch 10  train_loss 0.000  val_loss 0.076  val_acc 0.983  val_f1 0.953  (208 s)
+early stop: no val macro-F1 gain for 3 epochs
+{
+  "best_epoch": 7,
+  "best_val_f1_macro": 0.9570886275389565,
+  "train_minutes": 36.304879784584045,
+  "peak_gpu_mb": 3181.59814453125
+}

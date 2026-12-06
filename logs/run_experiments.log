@@ -33,3 +33,272 @@ lora_grouped_s42: 34 classes, train 9501, val 2102, trainable 322,594 of 86,067,
 epoch  1  train_loss 1.298  val_loss 3.172  val_acc 0.379  val_f1 0.279  (619 s)
 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
 WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+epoch  2  train_loss 0.194  val_loss 4.148  val_acc 0.391  val_f1 0.294  (605 s)
+epoch  3  train_loss 0.065  val_loss 4.576  val_acc 0.389  val_f1 0.297  (403 s)
+epoch  4  train_loss 0.018  val_loss 4.755  val_acc 0.395  val_f1 0.312  (406 s)
+epoch  5  train_loss 0.009  val_loss 4.939  val_acc 0.406  val_f1 0.314  (209 s)
+epoch  6  train_loss 0.002  val_loss 4.343  val_acc 0.436  val_f1 0.346  (202 s)
+epoch  7  train_loss 0.000  val_loss 4.753  val_acc 0.428  val_f1 0.337  (202 s)
+epoch  8  train_loss 0.000  val_loss 4.752  val_acc 0.431  val_f1 0.341  (202 s)
+epoch  9  train_loss 0.000  val_loss 4.762  val_acc 0.432  val_f1 0.341  (202 s)
+early stop: no val macro-F1 gain for 3 epochs
+{
+  "best_epoch": 6,
+  "best_val_f1_macro": 0.3458712090159132,
+  "train_minutes": 52.116794935862224,
+  "peak_gpu_mb": 3181.451171875
+}
+grouped/train: leaving out 1 clip(s) whose first 5.12 s are silent: ['62031002.wav']
+Loading weights:   0%|          | 0/203 [00:00<?, ?it/s]Loading weights:  21%|##1       | 43/203 [00:00<00:00, 397.29it/s]Loading weights:  41%|####      | 83/203 [00:00<00:00, 345.29it/s]Loading weights: 100%|##########| 203/203 [00:00<00:00, 715.96it/s]
+lora_grouped_s43: 34 classes, train 9501, val 2102, trainable 322,594 of 86,067,524 parameters (0.37 %)
+2026/12/06 18:11:56 INFO mlflow.agent.hint: Load the `mlflow-trace-instrumentation` skill at C:\WORK&UNI\Master\AI Technologies\Homework\repo\.venv\Lib\site-packages\mlflow\assistant\skills\mlflow-trace-instrumentation\SKILL.md before writing any tracing code; it ships with this MLflow install. Set MLFLOW_DISABLE_AGENT_HINT=1 to silence this.
+epoch  1  train_loss 1.354  val_loss 3.802  val_acc 0.334  val_f1 0.253  (204 s)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+epoch  2  train_loss 0.183  val_loss 3.596  val_acc 0.432  val_f1 0.278  (203 s)
+epoch  3  train_loss 0.063  val_loss 4.745  val_acc 0.382  val_f1 0.307  (202 s)
+epoch  4  train_loss 0.017  val_loss 4.727  val_acc 0.395  val_f1 0.300  (201 s)
+epoch  5  train_loss 0.009  val_loss 5.026  val_acc 0.412  val_f1 0.292  (202 s)
+epoch  6  train_loss 0.001  val_loss 4.973  val_acc 0.443  val_f1 0.336  (202 s)
+epoch  7  train_loss 0.000  val_loss 5.041  val_acc 0.439  val_f1 0.332  (202 s)
+epoch  8  train_loss 0.000  val_loss 5.038  val_acc 0.437  val_f1 0.332  (202 s)
+epoch  9  train_loss 0.000  val_loss 5.041  val_acc 0.436  val_f1 0.333  (201 s)
+early stop: no val macro-F1 gain for 3 epochs
+{
+  "best_epoch": 6,
+  "best_val_f1_macro": 0.33587382569455165,
+  "train_minutes": 31.637138926982878,
+  "peak_gpu_mb": 3181.451171875
+}
+grouped/train: leaving out 1 clip(s) whose first 5.12 s are silent: ['62031002.wav']
+Loading weights:   0%|          | 0/203 [00:00<?, ?it/s]Loading weights:  17%|#6        | 34/203 [00:00<00:00, 317.33it/s]Loading weights:  34%|###4      | 70/203 [00:00<00:00, 321.58it/s]Loading weights: 100%|##########| 203/203 [00:00<00:00, 679.09it/s]
+lora_grouped_s44: 34 classes, train 9501, val 2102, trainable 322,594 of 86,067,524 parameters (0.37 %)
+2026/12/06 18:43:48 INFO mlflow.agent.hint: Load the `mlflow-trace-instrumentation` skill at C:\WORK&UNI\Master\AI Technologies\Homework\repo\.venv\Lib\site-packages\mlflow\assistant\skills\mlflow-trace-instrumentation\SKILL.md before writing any tracing code; it ships with this MLflow install. Set MLFLOW_DISABLE_AGENT_HINT=1 to silence this.
+epoch  1  train_loss 1.306  val_loss 3.104  val_acc 0.382  val_f1 0.290  (203 s)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+epoch  2  train_loss 0.205  val_loss 4.028  val_acc 0.380  val_f1 0.304  (201 s)
+epoch  3  train_loss 0.055  val_loss 4.790  val_acc 0.395  val_f1 0.323  (202 s)
+epoch  4  train_loss 0.019  val_loss 4.188  val_acc 0.433  val_f1 0.316  (202 s)
+epoch  5  train_loss 0.006  val_loss 4.285  val_acc 0.420  val_f1 0.342  (201 s)
+epoch  6  train_loss 0.000  val_loss 4.355  val_acc 0.426  val_f1 0.359  (202 s)
+epoch  7  train_loss 0.000  val_loss 4.389  val_acc 0.430  val_f1 0.360  (201 s)
+epoch  8  train_loss 0.000  val_loss 4.408  val_acc 0.429  val_f1 0.360  (202 s)
+epoch  9  train_loss 0.000  val_loss 4.418  val_acc 0.431  val_f1 0.363  (202 s)
+epoch 10  train_loss 0.000  val_loss 4.422  val_acc 0.431  val_f1 0.362  (201 s)
+{
+  "best_epoch": 9,
+  "best_val_f1_macro": 0.36251018508747335,
+  "train_minutes": 35.12388947407405,
+  "peak_gpu_mb": 3181.451171875
+}
+grouped/train: leaving out 1 clip(s) whose first 5.12 s are silent: ['62031002.wav']
+Loading weights:   0%|          | 0/203 [00:00<?, ?it/s]Loading weights:  15%|#4        | 30/203 [00:00<00:00, 285.28it/s]Loading weights:  29%|##9       | 59/203 [00:00<00:00, 285.50it/s]Loading weights: 100%|##########| 203/203 [00:00<00:00, 730.10it/s]
+full_grouped_s42: 34 classes, train 9501, val 2102, trainable 85,744,930 of 85,744,930 parameters (100.00 %)
+2026/12/06 19:19:10 INFO mlflow.agent.hint: Load the `mlflow-trace-instrumentation` skill at C:\WORK&UNI\Master\AI Technologies\Homework\repo\.venv\Lib\site-packages\mlflow\assistant\skills\mlflow-trace-instrumentation\SKILL.md before writing any tracing code; it ships with this MLflow install. Set MLFLOW_DISABLE_AGENT_HINT=1 to silence this.
+epoch  1  train_loss 1.263  val_loss 2.378  val_acc 0.456  val_f1 0.354  (244 s)
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|##########| 1/1 [00:01<00:00,  1.12s/it]Writing model shards: 100%|##########| 1/1 [00:01<00:00,  1.12s/it]
+epoch  2  train_loss 0.122  val_loss 3.217  val_acc 0.473  val_f1 0.342  (243 s)
+epoch  3  train_loss 0.025  val_loss 3.997  val_acc 0.390  val_f1 0.287  (243 s)
+epoch  4  train_loss 0.009  val_loss 4.047  val_acc 0.407  val_f1 0.344  (243 s)
+early stop: no val macro-F1 gain for 3 epochs
+{
+  "best_epoch": 1,
+  "best_val_f1_macro": 0.353974183040495,
+  "train_minutes": 16.805713427066802,
+  "peak_gpu_mb": 4984.197265625
+}
+Loading weights:   0%|          | 0/203 [00:00<?, ?it/s]Loading weights:  16%|#6        | 33/203 [00:00<00:00, 303.77it/s]Loading weights:  32%|###1      | 64/203 [00:00<00:00, 249.04it/s]Loading weights: 100%|##########| 203/203 [00:00<00:00, 801.57it/s]
+Loading weights:   0%|          | 0/203 [00:00<?, ?it/s]Loading weights:  18%|#8        | 37/203 [00:00<00:00, 358.31it/s]Loading weights:  36%|###5      | 73/203 [00:00<00:00, 311.77it/s]Loading weights: 100%|##########| 203/203 [00:00<00:00, 872.55it/s]
+{
+  "run": "frozen_grouped",
+  "kind": "frozen",
+  "split": "grouped",
+  "seed": null,
+  "n_test": 2057,
+  "n_classes": 34,
+  "accuracy": 0.7122022362664074,
+  "f1_macro": 0.49922964586193386,
+  "precision_macro": 0.5341280716902945,
+  "recall_macro": 0.5188233350699019,
+  "best_val_f1_macro": 0.3147474164308063,
+  "trainable_params": 0,
+  "train_minutes": 4.645662387212117,
+  "peak_gpu_mb": null,
+  "latency_cuda": {
+    "n": 200,
+    "median_ms": 36.91849997267127,
+    "p95_ms": 67.28978509781878,
+    "median_load_ms": 17.11015001637861,
+    "median_features_ms": 2.0718000014312565,
+    "median_model_ms": 18.514149996917695
+  },
+  "latency_cpu": {
+    "n": 50,
+    "median_ms": 244.3687500199303,
+    "p95_ms": 632.04843494459,
+    "median_load_ms": 2.465599973220378,
+    "median_features_ms": 1.833599992096424,
+    "median_model_ms": 240.06979999830946
+  }
+}
+Loading weights:   0%|          | 0/203 [00:00<?, ?it/s]Loading weights:  21%|##1       | 43/203 [00:00<00:00, 406.03it/s]Loading weights: 100%|##########| 203/203 [00:00<00:00, 990.95it/s]
+Loading weights:   0%|          | 0/203 [00:00<?, ?it/s]Loading weights:  18%|#7        | 36/203 [00:00<00:00, 348.45it/s]Loading weights: 100%|##########| 203/203 [00:00<00:00, 1019.30it/s]
+{
+  "run": "lora_grouped_s42",
+  "kind": "lora",
+  "split": "grouped",
+  "seed": 42,
+  "n_test": 2057,
+  "n_classes": 34,
+  "accuracy": 0.7146329606222654,
+  "f1_macro": 0.49280320777958386,
+  "precision_macro": 0.5225514145484864,
+  "recall_macro": 0.5090106526260146,
+  "best_val_f1_macro": 0.3458712090159132,
+  "trainable_params": 322594,
+  "train_minutes": 52.116794935862224,
+  "peak_gpu_mb": 3181.451171875,
+  "latency_cuda": {
+    "n": 200,
+    "median_ms": 21.917700010817498,
+    "p95_ms": 31.1274099862203,
+    "median_load_ms": 1.8561500473879278,
+    "median_features_ms": 1.5797000378370285,
+    "median_model_ms": 17.23764999769628
+  },
+  "latency_cpu": {
+    "n": 50,
+    "median_ms": 250.46775001101196,
+    "p95_ms": 597.5937700364732,
+    "median_load_ms": 2.523650007788092,
+    "median_features_ms": 1.777249970473349,
+    "median_model_ms": 246.73220003023744
+  }
+}
+Loading weights:   0%|          | 0/203 [00:00<?, ?it/s]Loading weights:  21%|##1       | 43/203 [00:00<00:00, 421.18it/s]Loading weights: 100%|##########| 203/203 [00:00<00:00, 1044.58it/s]
+Loading weights:   0%|          | 0/203 [00:00<?, ?it/s]Loading weights:  20%|#9        | 40/203 [00:00<00:00, 384.57it/s]Loading weights: 100%|##########| 203/203 [00:00<00:00, 1041.88it/s]
+{
+  "run": "lora_grouped_s43",
+  "kind": "lora",
+  "split": "grouped",
+  "seed": 43,
+  "n_test": 2057,
+  "n_classes": 34,
+  "accuracy": 0.754982984929509,
+  "f1_macro": 0.4894965522107295,
+  "precision_macro": 0.5141630252581445,
+  "recall_macro": 0.507964798069306,
+  "best_val_f1_macro": 0.33587382569455165,
+  "trainable_params": 322594,
+  "train_minutes": 31.637138926982878,
+  "peak_gpu_mb": 3181.451171875,
+  "latency_cuda": {
+    "n": 200,
+    "median_ms": 20.970999961718917,
+    "p95_ms": 31.354999967152242,
+    "median_load_ms": 1.7647499917075038,
+    "median_features_ms": 1.5136500005610287,
+    "median_model_ms": 16.854399989824742
+  },
+  "latency_cpu": {
+    "n": 50,
+    "median_ms": 249.57694998010993,
+    "p95_ms": 590.287729975534,
+    "median_load_ms": 2.29564995970577,
+    "median_features_ms": 1.6463000210933387,
+    "median_model_ms": 245.72240002453327
+  }
+}
+Loading weights:   0%|          | 0/203 [00:00<?, ?it/s]Loading weights:  18%|#8        | 37/203 [00:00<00:00, 368.34it/s]Loading weights:  36%|###6      | 74/203 [00:00<00:00, 367.40it/s]Loading weights: 100%|##########| 203/203 [00:00<00:00, 998.31it/s]
+Loading weights:   0%|          | 0/203 [00:00<?, ?it/s]Loading weights:  26%|##6       | 53/203 [00:00<00:00, 504.89it/s]Loading weights: 100%|##########| 203/203 [00:00<00:00, 1059.59it/s]
+{
+  "run": "lora_grouped_s44",
+  "kind": "lora",
+  "split": "grouped",
+  "seed": 44,
+  "n_test": 2057,
+  "n_classes": 34,
+  "accuracy": 0.7233835683033544,
+  "f1_macro": 0.4703776024463653,
+  "precision_macro": 0.47144554929185345,
+  "recall_macro": 0.5002275934593257,
+  "best_val_f1_macro": 0.36251018508747335,
+  "trainable_params": 322594,
+  "train_minutes": 35.12388947407405,
+  "peak_gpu_mb": 3181.451171875,
+  "latency_cuda": {
+    "n": 200,
+    "median_ms": 20.576850045472383,
+    "p95_ms": 32.15644009178504,
+    "median_load_ms": 1.8264500540681183,
+    "median_features_ms": 1.50680000660941,
+    "median_model_ms": 16.503300052136183
+  },
+  "latency_cpu": {
+    "n": 50,
+    "median_ms": 250.85635000141338,
+    "p95_ms": 606.1199300107539,
+    "median_load_ms": 2.5707499589771032,
+    "median_features_ms": 1.9104999955743551,
+    "median_model_ms": 247.14775005122647
+  }
+}
+Loading weights:   0%|          | 0/203 [00:00<?, ?it/s]Loading weights:  20%|##        | 41/203 [00:00<00:00, 381.07it/s]Loading weights:  46%|####5     | 93/203 [00:00<00:00, 437.87it/s]Loading weights: 100%|##########| 203/203 [00:00<00:00, 852.68it/s]
+Loading weights:   0%|          | 0/203 [00:00<?, ?it/s]Loading weights:  32%|###1      | 64/203 [00:00<00:00, 614.52it/s]Loading weights: 100%|##########| 203/203 [00:00<00:00, 1042.88it/s]
+{
+  "run": "full_grouped_s42",
+  "kind": "full",
+  "split": "grouped",
+  "seed": 42,
+  "n_test": 2057,
+  "n_classes": 34,
+  "accuracy": 0.6781720952843947,
+  "f1_macro": 0.4498893142620774,
+  "precision_macro": 0.5010605077966538,
+  "recall_macro": 0.47508941628483836,
+  "best_val_f1_macro": 0.353974183040495,
+  "trainable_params": 85744930,
+  "train_minutes": 16.805713427066802,
+  "peak_gpu_mb": 4984.197265625,
+  "latency_cuda": {
+    "n": 200,
+    "median_ms": 16.900549991987646,
+    "p95_ms": 24.50001003453508,
+    "median_load_ms": 1.775300013832748,
+    "median_features_ms": 1.5084000187925994,
+    "median_model_ms": 13.290699978824705
+  },
+  "latency_cpu": {
+    "n": 50,
+    "median_ms": 233.73375000664964,
+    "p95_ms": 592.909460002556,
+    "median_load_ms": 2.5435000425204635,
+    "median_features_ms": 1.6778499702923,
+    "median_model_ms": 229.30244996678084
+  }
+}
+                run    kind    split  seed  n_test  n_classes  accuracy  f1_macro  precision_macro  recall_macro  best_val_f1_macro  trainable_params  train_minutes  peak_gpu_mb  latency_cuda_median_ms  latency_cuda_p95_ms  latency_cpu_median_ms  latency_cpu_p95_ms
+0    frozen_grouped  frozen  grouped   NaN    2057         34  0.712202  0.499230         0.534128      0.518823           0.314747                 0       4.645662          NaN                36.91850            67.289785              244.36875          632.048435
+1  full_grouped_s42    full  grouped  42.0    2057         34  0.678172  0.449889         0.501061      0.475089           0.353974          85744930      16.805713  4984.197266                16.90055            24.500010              233.73375          592.909460
+2  lora_grouped_s42    lora  grouped  42.0    2057         34  0.714633  0.492803         0.522551      0.509011           0.345871            322594      52.116795  3181.451172                21.91770            31.127410              250.46775          597.593770
+3  lora_grouped_s43    lora  grouped  43.0    2057         34  0.754983  0.489497         0.514163      0.507965           0.335874            322594      31.637139  3181.451172                20.97100            31.355000              249.57695          590.287730
+4  lora_grouped_s44    lora  grouped  44.0    2057         34  0.723384  0.470378         0.471446      0.500228           0.362510            322594      35.123889  3181.451172                20.57685            32.156440              250.85635          606.119930
+                  model  seeds  accuracy  accuracy_std  f1_macro  f1_macro_std  f1_ci_low  f1_ci_high
+        AST frozen + LR      1     0.712         0.000     0.499         0.000      0.423       0.621
+     AST full fine-tune      1     0.678         0.000     0.450         0.000      0.377       0.574
+             AST + LoRA      3     0.731         0.017     0.484         0.010      0.408       0.639
+EfficientNet-B0 (önlab)      3     0.658         0.005     0.484         0.014      0.399       0.635
+ Perch 2.0 + LR (önlab)      1     0.722         0.000     0.543         0.000      0.476       0.670 
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\WORK&UNI\Master\AI Technologies\Homework\repo\src\analysis.py", line 233, in <module>
+    main()
+  File "C:\WORK&UNI\Master\AI Technologies\Homework\repo\src\analysis.py", line 227, in main
+    print(paired.round(3).to_string(index=False), "\n")
+  File "C:\Users\beno7\AppData\Local\Programs\Python\Python312\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u2212' in position 83: character maps to <undefined>

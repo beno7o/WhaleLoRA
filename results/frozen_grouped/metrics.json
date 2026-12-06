@@ -1,0 +1,32 @@
+{
+  "run": "frozen_grouped",
+  "kind": "frozen",
+  "split": "grouped",
+  "seed": null,
+  "n_test": 2057,
+  "n_classes": 34,
+  "accuracy": 0.7122022362664074,
+  "f1_macro": 0.49922964586193386,
+  "precision_macro": 0.5341280716902945,
+  "recall_macro": 0.5188233350699019,
+  "best_val_f1_macro": 0.3147474164308063,
+  "trainable_params": 0,
+  "train_minutes": 4.645662387212117,
+  "peak_gpu_mb": null,
+  "latency_cuda": {
+    "n": 200,
+    "median_ms": 36.91849997267127,
+    "p95_ms": 67.28978509781878,
+    "median_load_ms": 17.11015001637861,
+    "median_features_ms": 2.0718000014312565,
+    "median_model_ms": 18.514149996917695
+  },
+  "latency_cpu": {
+    "n": 50,
+    "median_ms": 244.3687500199303,
+    "p95_ms": 632.04843494459,
+    "median_load_ms": 2.465599973220378,
+    "median_features_ms": 1.833599992096424,
+    "median_model_ms": 240.06979999830946
+  }
+}

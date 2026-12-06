@@ -1,0 +1,41 @@
+                  model  seeds  accuracy  accuracy_std  f1_macro  f1_macro_std  f1_ci_low  f1_ci_high
+        AST frozen + LR      1     0.712         0.000     0.499         0.000      0.423       0.621
+     AST full fine-tune      1     0.678         0.000     0.450         0.000      0.377       0.574
+             AST + LoRA      3     0.731         0.017     0.484         0.010      0.408       0.639
+EfficientNet-B0 (önlab)      3     0.658         0.005     0.484         0.014      0.399       0.635
+ Perch 2.0 + LR (önlab)      1     0.722         0.000     0.543         0.000      0.476       0.670 
+
+                          comparison  f1_diff  ci_low  ci_high
+        AST + LoRA - AST frozen + LR   -0.006  -0.047    0.044
+     AST + LoRA - AST full fine-tune    0.043  -0.016    0.096
+AST + LoRA - EfficientNet-B0 (önlab)    0.019  -0.068    0.083
+ AST + LoRA - Perch 2.0 + LR (önlab)   -0.050  -0.104   -0.000 
+
+                         y_true                          y_pred  clips  recordings  mean_conf  share_of_true_class
+Short_Finned(Pacific)PilotWhale       PantropicalSpottedDolphin     93           1       0.86                 0.71
+                 StripedDolphin                      SpermWhale     53           2       0.94                 0.60
+                    KillerWhale                  ClymeneDolphin     45           2       0.89                 0.11
+                 StripedDolphin                   CommonDolphin     22           3       0.91                 0.25
+                  HumpbackWhale              NorthernRightWhale     22           3       0.80                 0.24
+                Fraser_sDolphin       PantropicalSpottedDolphin     22           1       0.81                 0.56
+               FalseKillerWhale Short_Finned(Pacific)PilotWhale     17           1       0.79                 0.27
+                    KillerWhale               BottlenoseDolphin     16           1       0.67                 0.04
+Short_Finned(Pacific)PilotWhale                         Narwhal     16           1       0.71                 0.12
+                 SpinnerDolphin       PantropicalSpottedDolphin     15           2       0.88                 0.21 
+
+                  model            bucket  clips  accuracy
+        AST frozen + LR < 5 % above 8 kHz   1017     0.817
+        AST frozen + LR            5-30 %    680     0.668
+        AST frozen + LR            > 30 %    360     0.500
+     AST full fine-tune < 5 % above 8 kHz   1017     0.783
+     AST full fine-tune            5-30 %    680     0.641
+     AST full fine-tune            > 30 %    360     0.453
+             AST + LoRA < 5 % above 8 kHz   1017     0.842
+             AST + LoRA            5-30 %    680     0.649
+             AST + LoRA            > 30 %    360     0.573
+EfficientNet-B0 (önlab) < 5 % above 8 kHz   1017     0.719
+EfficientNet-B0 (önlab)            5-30 %    680     0.610
+EfficientNet-B0 (önlab)            > 30 %    360     0.575
+ Perch 2.0 + LR (önlab) < 5 % above 8 kHz   1017     0.851
+ Perch 2.0 + LR (önlab)            5-30 %    680     0.638
+ Perch 2.0 + LR (önlab)            > 30 %    360     0.517

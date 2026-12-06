@@ -1,0 +1,16 @@
+grouped/train: leaving out 1 clip(s) whose first 5.12 s are silent: ['62031002.wav']
+Loading weights:   0%|          | 0/203 [00:00<?, ?it/s]Loading weights:  15%|#4        | 30/203 [00:00<00:00, 285.28it/s]Loading weights:  29%|##9       | 59/203 [00:00<00:00, 285.50it/s]Loading weights: 100%|##########| 203/203 [00:00<00:00, 730.10it/s]
+full_grouped_s42: 34 classes, train 9501, val 2102, trainable 85,744,930 of 85,744,930 parameters (100.00 %)
+2026/12/06 19:19:10 INFO mlflow.agent.hint: Load the `mlflow-trace-instrumentation` skill at C:\WORK&UNI\Master\AI Technologies\Homework\repo\.venv\Lib\site-packages\mlflow\assistant\skills\mlflow-trace-instrumentation\SKILL.md before writing any tracing code; it ships with this MLflow install. Set MLFLOW_DISABLE_AGENT_HINT=1 to silence this.
+epoch  1  train_loss 1.263  val_loss 2.378  val_acc 0.456  val_f1 0.354  (244 s)
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|##########| 1/1 [00:01<00:00,  1.12s/it]Writing model shards: 100%|##########| 1/1 [00:01<00:00,  1.12s/it]
+epoch  2  train_loss 0.122  val_loss 3.217  val_acc 0.473  val_f1 0.342  (243 s)
+epoch  3  train_loss 0.025  val_loss 3.997  val_acc 0.390  val_f1 0.287  (243 s)
+epoch  4  train_loss 0.009  val_loss 4.047  val_acc 0.407  val_f1 0.344  (243 s)
+early stop: no val macro-F1 gain for 3 epochs
+{
+  "best_epoch": 1,
+  "best_val_f1_macro": 0.353974183040495,
+  "train_minutes": 16.805713427066802,
+  "peak_gpu_mb": 4984.197265625
+}

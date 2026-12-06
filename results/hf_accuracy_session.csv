@@ -1,0 +1,13 @@
+model,bucket,clips,accuracy
+AST frozen + LR,< 5 % above 8 kHz,606,0.6551155115511551
+AST frozen + LR,5-30 %,685,0.5080291970802919
+AST frozen + LR,> 30 %,453,0.11037527593818984
+AST + LoRA,< 5 % above 8 kHz,606,0.5907590759075908
+AST + LoRA,5-30 %,685,0.4948905109489051
+AST + LoRA,> 30 %,453,0.06622516556291391
+EfficientNet-B0 (önlab),< 5 % above 8 kHz,606,0.5968096809680967
+EfficientNet-B0 (önlab),5-30 %,685,0.4355231143552311
+EfficientNet-B0 (önlab),> 30 %,453,0.12435614422369388
+Perch 2.0 + LR (önlab),< 5 % above 8 kHz,606,0.6485148514851485
+Perch 2.0 + LR (önlab),5-30 %,685,0.5781021897810219
+Perch 2.0 + LR (önlab),> 30 %,453,0.26269315673289184

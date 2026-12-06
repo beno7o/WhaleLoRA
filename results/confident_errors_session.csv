@@ -1,0 +1,13 @@
+filename,recording,y_true,y_pred,prob_max,prob_true,correct,sample_rate,duration_sec
+9400807V.wav,94008,PantropicalSpottedDolphin,SpinnerDolphin,0.9993362,2.1219735e-06,False,80000,0.731075
+94008050.wav,94008,Short_Finned(Pacific)PilotWhale,SpinnerDolphin,0.9992093,0.00038580984,False,80000,1.250775
+9400801N.wav,94008,PantropicalSpottedDolphin,SpinnerDolphin,0.9989446,1.1923568e-05,False,80000,1.8084
+9400805G.wav,94008,Short_Finned(Pacific)PilotWhale,SpinnerDolphin,0.99894387,8.572741e-05,False,80000,2.934
+8700302H.wav,87003,CommonDolphin,Short_Finned(Pacific)PilotWhale,0.9988607,1.1003416e-06,False,148100,0.6974206617150573
+6200800T.wav,62008,White_beakedDolphin,Short_Finned(Pacific)PilotWhale,0.9987564,1.2299747e-05,False,80000,1.15625
+6200800J.wav,62008,White_beakedDolphin,Short_Finned(Pacific)PilotWhale,0.9987336,1.668055e-05,False,80000,1.0281375
+6200800I.wav,62008,White_beakedDolphin,Short_Finned(Pacific)PilotWhale,0.99870396,8.519338e-06,False,80000,1.177525
+8700302F.wav,87003,CommonDolphin,Short_Finned(Pacific)PilotWhale,0.99862194,1.8137229e-06,False,148100,0.36858203916272786
+6200800F.wav,62008,White_beakedDolphin,Short_Finned(Pacific)PilotWhale,0.9984869,6.5305835e-06,False,80000,1.1511625
+94008055.wav,94008,Short_Finned(Pacific)PilotWhale,SpinnerDolphin,0.9984407,0.00026495897,False,80000,1.9158
+8700302L.wav,87003,CommonDolphin,Short_Finned(Pacific)PilotWhale,0.9983524,5.195e-07,False,148100,0.4160769750168805

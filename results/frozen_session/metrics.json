@@ -1,0 +1,16 @@
+{
+  "run": "frozen_session",
+  "kind": "frozen",
+  "split": "session",
+  "seed": null,
+  "n_test": 1744,
+  "n_classes": 26,
+  "accuracy": 0.455848623853211,
+  "f1_macro": 0.286304114557646,
+  "precision_macro": 0.3240334911595498,
+  "recall_macro": 0.32364324908944564,
+  "best_val_f1_macro": 0.2931603676520822,
+  "trainable_params": 0,
+  "train_minutes": 1.354738998413086,
+  "peak_gpu_mb": null
+}

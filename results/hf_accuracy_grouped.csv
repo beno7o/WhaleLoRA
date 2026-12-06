@@ -1,0 +1,16 @@
+model,bucket,clips,accuracy
+AST frozen + LR,< 5 % above 8 kHz,1017,0.8171091445427728
+AST frozen + LR,5-30 %,680,0.6676470588235294
+AST frozen + LR,> 30 %,360,0.5
+AST full fine-tune,< 5 % above 8 kHz,1017,0.7826941986234022
+AST full fine-tune,5-30 %,680,0.6411764705882353
+AST full fine-tune,> 30 %,360,0.4527777777777778
+AST + LoRA,< 5 % above 8 kHz,1017,0.8416912487708947
+AST + LoRA,5-30 %,680,0.6490196078431372
+AST + LoRA,> 30 %,360,0.5731481481481481
+EfficientNet-B0 (önlab),< 5 % above 8 kHz,1017,0.7187807276302851
+EfficientNet-B0 (önlab),5-30 %,680,0.6102941176470589
+EfficientNet-B0 (önlab),> 30 %,360,0.575
+Perch 2.0 + LR (önlab),< 5 % above 8 kHz,1017,0.8505408062930186
+Perch 2.0 + LR (önlab),5-30 %,680,0.638235294117647
+Perch 2.0 + LR (önlab),> 30 %,360,0.5166666666666667

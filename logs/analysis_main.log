@@ -1,0 +1,36 @@
+                  model  seeds  accuracy  accuracy_std  f1_macro  f1_macro_std  f1_ci_low  f1_ci_high
+        AST frozen + LR      1     0.950           0.0     0.933           0.0      0.893       0.947
+             AST + LoRA      1     0.986           0.0     0.983           0.0      0.954       0.990
+EfficientNet-B0 (önlab)      1     0.971           0.0     0.944           0.0      0.893       0.959
+ Perch 2.0 + LR (önlab)      1     0.941           0.0     0.924           0.0      0.878       0.938 
+
+                          comparison  f1_diff  ci_low  ci_high
+        AST + LoRA - AST frozen + LR    0.050   0.033    0.078
+AST + LoRA - EfficientNet-B0 (önlab)    0.039   0.018    0.080
+ AST + LoRA - Perch 2.0 + LR (önlab)    0.059   0.041    0.093 
+
+           y_true                 y_pred  clips  recordings  mean_conf  share_of_true_class
+       SpermWhale          CommonDolphin      3           2       0.78                 0.02
+Beluga_WhiteWhale            KillerWhale      1           1       0.83                 0.05
+   ClymeneDolphin          CommonDolphin      1           1       0.71                 0.02
+Beluga_WhiteWhale  Long_FinnedPilotWhale      1           1       0.50                 0.05
+    CommonDolphin Grampus_Risso_sDolphin      1           1       0.56                 0.01
+    CommonDolphin  Long_FinnedPilotWhale      1           1       0.76                 0.01
+    CommonDolphin         StripedDolphin      1           1       0.95                 0.01
+  Fraser_sDolphin Grampus_Risso_sDolphin      1           1       0.70                 0.03
+    HumpbackWhale           BowheadWhale      1           1       0.96                 0.01
+      KillerWhale          CommonDolphin      1           1       0.52                 0.00 
+
+                  model            bucket  clips  accuracy
+        AST frozen + LR < 5 % above 8 kHz    954     0.954
+        AST frozen + LR            5-30 %    562     0.948
+        AST frozen + LR            > 30 %    599     0.947
+             AST + LoRA < 5 % above 8 kHz    954     0.991
+             AST + LoRA            5-30 %    562     0.980
+             AST + LoRA            > 30 %    599     0.983
+EfficientNet-B0 (önlab) < 5 % above 8 kHz    954     0.961
+EfficientNet-B0 (önlab)            5-30 %    562     0.973
+EfficientNet-B0 (önlab)            > 30 %    599     0.983
+ Perch 2.0 + LR (önlab) < 5 % above 8 kHz    954     0.958
+ Perch 2.0 + LR (önlab)            5-30 %    562     0.916
+ Perch 2.0 + LR (önlab)            > 30 %    599     0.938

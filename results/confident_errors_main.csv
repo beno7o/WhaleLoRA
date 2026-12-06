@@ -1,0 +1,13 @@
+filename,recording,y_true,y_pred,prob_max,prob_true,correct,sample_rate,duration_sec
+93003004.wav,93003,SpermWhale,KillerWhale,0.9759626,0.022246268,False,81920,2.8359375
+61042001.wav,61042,HumpbackWhale,BowheadWhale,0.9603371,0.03963785,False,10000,2.6619
+7500305D.wav,75003,CommonDolphin,StripedDolphin,0.9522575,0.04741011,False,81600,0.7422549019607844
+75011026.wav,75011,SpermWhale,Long_FinnedPilotWhale,0.9394339,0.0353051,False,166600,2.7007142857142856
+94006006.wav,94006,PantropicalSpottedDolphin,SpinnerDolphin,0.9248653,0.06912373,False,80000,0.27615
+6400503B.wav,64005,PantropicalSpottedDolphin,KillerWhale,0.9025397,0.09512698,False,55500,4.977405405405405
+70005003.wav,70005,White_beakedDolphin,ClymeneDolphin,0.85521245,0.0018707697,False,80000,1.2981
+88002025.wav,88002,SpermWhale,CommonDolphin,0.84839505,0.10132635,False,81600,7.0588235294117645
+77034004.wav,77034,Long_FinnedPilotWhale,Fraser_sDolphin,0.8406771,0.008773253,False,81920,0.52265625
+68004002.wav,68004,Beluga_WhiteWhale,KillerWhale,0.8256799,0.031030085,False,20000,7.3573
+8800202E.wav,88002,SpermWhale,CommonDolphin,0.8174407,0.1609636,False,81600,9.380857843137255
+9400807M.wav,94008,PantropicalSpottedDolphin,MelonHeadedWhale,0.8106193,0.017357914,False,148100,0.979527346387576

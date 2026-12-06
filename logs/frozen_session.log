@@ -1,0 +1,34 @@
+[transformers] You passed `num_labels=26` which is incompatible to the `id2label` map of length `527`.
+Loading weights:   0%|          | 0/203 [00:00<?, ?it/s]Loading weights:  23%|██▎       | 47/203 [00:00<00:00, 463.97it/s]Loading weights: 100%|██████████| 203/203 [00:00<00:00, 1060.44it/s]
+[transformers] [1mASTForAudioClassification LOAD REPORT[0m from: MIT/ast-finetuned-audioset-10-10-0.4593
+Key                     | Status   |                                                                                          
+------------------------+----------+------------------------------------------------------------------------------------------
+classifier.dense.weight | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([527, 768]) vs model:torch.Size([26, 768])
+classifier.dense.bias   | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([527]) vs model:torch.Size([26])          
+
+Notes:
+- MISMATCH:	ckpt weights were loaded, but they did not match the original empty weight shapes.
+2026/12/06 20:25:02 INFO mlflow.agent.hint: Load the `mlflow-trace-instrumentation` skill at C:\WORK&UNI\Master\AI Technologies\Homework\repo\.venv\Lib\site-packages\mlflow\assistant\skills\mlflow-trace-instrumentation\SKILL.md before writing any tracing code; it ships with this MLflow install. Set MLFLOW_DISABLE_AGENT_HINT=1 to silence this.
+session/train: leaving out 1 clip(s) whose first 5.12 s are silent: ['62031002.wav']
+embedded train (8401, 768) val (2159, 768) in 71 s
+C=0.001  val macro-F1 0.291
+C=0.003  val macro-F1 0.289
+C=0.01   val macro-F1 0.292
+C=0.03   val macro-F1 0.293
+C=0.1    val macro-F1 0.278
+C=0.3    val macro-F1 0.280
+C=1.0    val macro-F1 0.280
+C=3.0    val macro-F1 0.274
+C=10.0   val macro-F1 0.254
+{
+  "kind": "frozen",
+  "classes": "26 classes",
+  "split": "session",
+  "base_model": "MIT/ast-finetuned-audioset-10-10-0.4593",
+  "max_frames": 512,
+  "best_C": 0.03,
+  "best_val_f1_macro": 0.2931603676520822,
+  "trainable_params": 0,
+  "probe_params": 19994,
+  "train_minutes": 1.354738998413086
+}

@@ -1,0 +1,60 @@
+[transformers] You passed `num_labels=44` which is incompatible to the `id2label` map of length `527`.
+Loading weights:   0%|          | 0/203 [00:00<?, ?it/s]Loading weights:  15%|█▍        | 30/203 [00:00<00:00, 289.45it/s]Loading weights:  29%|██▉       | 59/203 [00:00<00:00, 288.33it/s]Loading weights: 100%|██████████| 203/203 [00:00<00:00, 808.42it/s]
+[transformers] [1mASTForAudioClassification LOAD REPORT[0m from: MIT/ast-finetuned-audioset-10-10-0.4593
+Key                     | Status   |                                                                                          
+------------------------+----------+------------------------------------------------------------------------------------------
+classifier.dense.bias   | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([527]) vs model:torch.Size([44])          
+classifier.dense.weight | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([527, 768]) vs model:torch.Size([44, 768])
+
+Notes:
+- MISMATCH:	ckpt weights were loaded, but they did not match the original empty weight shapes.
+[transformers] You passed `num_labels=44` which is incompatible to the `id2label` map of length `527`.
+{
+  "run": "frozen_main",
+  "kind": "frozen",
+  "split": "main",
+  "seed": null,
+  "n_test": 2115,
+  "n_classes": 44,
+  "accuracy": 0.950354609929078,
+  "f1_macro": 0.9330540166107718,
+  "precision_macro": 0.9453793524228288,
+  "recall_macro": 0.929249786590168,
+  "best_val_f1_macro": 0.9149718260929401,
+  "trainable_params": 0,
+  "train_minutes": 1.6772414127985635,
+  "peak_gpu_mb": null
+}
+Loading weights:   0%|          | 0/203 [00:00<?, ?it/s]Loading weights:  16%|█▌        | 32/203 [00:00<00:00, 309.28it/s]Loading weights: 100%|██████████| 203/203 [00:00<00:00, 1043.37it/s]
+[transformers] [1mASTForAudioClassification LOAD REPORT[0m from: MIT/ast-finetuned-audioset-10-10-0.4593
+Key                     | Status   |                                                                                          
+------------------------+----------+------------------------------------------------------------------------------------------
+classifier.dense.bias   | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([527]) vs model:torch.Size([44])          
+classifier.dense.weight | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([527, 768]) vs model:torch.Size([44, 768])
+
+Notes:
+- MISMATCH:	ckpt weights were loaded, but they did not match the original empty weight shapes.
+{
+  "run": "lora_main_s42",
+  "kind": "lora",
+  "split": "main",
+  "seed": 42,
+  "n_test": 2115,
+  "n_classes": 44,
+  "accuracy": 0.9858156028368794,
+  "f1_macro": 0.9827021224723933,
+  "precision_macro": 0.9841694933125812,
+  "recall_macro": 0.9826893423988008,
+  "best_val_f1_macro": 0.9570886275389565,
+  "trainable_params": 330284,
+  "train_minutes": 36.304879784584045,
+  "peak_gpu_mb": 3181.59814453125
+}
+                run    kind    split  seed  n_test  n_classes  accuracy  f1_macro  precision_macro  recall_macro  best_val_f1_macro  trainable_params  train_minutes  peak_gpu_mb  latency_cuda_median_ms  latency_cuda_p95_ms  latency_cpu_median_ms  latency_cpu_p95_ms
+0    frozen_grouped  frozen  grouped   NaN    2057         34  0.712202  0.499230         0.534128      0.518823           0.314747                 0       4.645662          NaN                36.91850            67.289785              244.36875          632.048435
+1       frozen_main  frozen     main   NaN    2115         44  0.950355  0.933054         0.945379      0.929250           0.914972                 0       1.677241          NaN                     NaN                  NaN                    NaN                 NaN
+2  full_grouped_s42    full  grouped  42.0    2057         34  0.678172  0.449889         0.501061      0.475089           0.353974          85744930      16.805713  4984.197266                16.90055            24.500010              233.73375          592.909460
+3  lora_grouped_s42    lora  grouped  42.0    2057         34  0.714633  0.492803         0.522551      0.509011           0.345871            322594      52.116795  3181.451172                21.91770            31.127410              250.46775          597.593770
+4  lora_grouped_s43    lora  grouped  43.0    2057         34  0.754983  0.489497         0.514163      0.507965           0.335874            322594      31.637139  3181.451172                20.97100            31.355000              249.57695          590.287730
+5  lora_grouped_s44    lora  grouped  44.0    2057         34  0.723384  0.470378         0.471446      0.500228           0.362510            322594      35.123889  3181.451172                20.57685            32.156440              250.85635          606.119930
+6     lora_main_s42    lora     main  42.0    2115         44  0.985816  0.982702         0.984169      0.982689           0.957089            330284      36.304880  3181.598145                     NaN                  NaN                    NaN                 NaN

@@ -5,3 +5,18 @@ lora_grouped_s42: 34 classes, train 9501, val 2102, trainable 322,594 of 86,067,
 epoch  1  train_loss 1.298  val_loss 3.172  val_acc 0.379  val_f1 0.279  (619 s)
 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
 WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+epoch  2  train_loss 0.194  val_loss 4.148  val_acc 0.391  val_f1 0.294  (605 s)
+epoch  3  train_loss 0.065  val_loss 4.576  val_acc 0.389  val_f1 0.297  (403 s)
+epoch  4  train_loss 0.018  val_loss 4.755  val_acc 0.395  val_f1 0.312  (406 s)
+epoch  5  train_loss 0.009  val_loss 4.939  val_acc 0.406  val_f1 0.314  (209 s)
+epoch  6  train_loss 0.002  val_loss 4.343  val_acc 0.436  val_f1 0.346  (202 s)
+epoch  7  train_loss 0.000  val_loss 4.753  val_acc 0.428  val_f1 0.337  (202 s)
+epoch  8  train_loss 0.000  val_loss 4.752  val_acc 0.431  val_f1 0.341  (202 s)
+epoch  9  train_loss 0.000  val_loss 4.762  val_acc 0.432  val_f1 0.341  (202 s)
+early stop: no val macro-F1 gain for 3 epochs
+{
+  "best_epoch": 6,
+  "best_val_f1_macro": 0.3458712090159132,
+  "train_minutes": 52.116794935862224,
+  "peak_gpu_mb": 3181.451171875
+}

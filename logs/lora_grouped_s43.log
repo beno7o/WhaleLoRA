@@ -1,0 +1,22 @@
+grouped/train: leaving out 1 clip(s) whose first 5.12 s are silent: ['62031002.wav']
+Loading weights:   0%|          | 0/203 [00:00<?, ?it/s]Loading weights:  21%|##1       | 43/203 [00:00<00:00, 397.29it/s]Loading weights:  41%|####      | 83/203 [00:00<00:00, 345.29it/s]Loading weights: 100%|##########| 203/203 [00:00<00:00, 715.96it/s]
+lora_grouped_s43: 34 classes, train 9501, val 2102, trainable 322,594 of 86,067,524 parameters (0.37 %)
+2026/12/06 18:11:56 INFO mlflow.agent.hint: Load the `mlflow-trace-instrumentation` skill at C:\WORK&UNI\Master\AI Technologies\Homework\repo\.venv\Lib\site-packages\mlflow\assistant\skills\mlflow-trace-instrumentation\SKILL.md before writing any tracing code; it ships with this MLflow install. Set MLFLOW_DISABLE_AGENT_HINT=1 to silence this.
+epoch  1  train_loss 1.354  val_loss 3.802  val_acc 0.334  val_f1 0.253  (204 s)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+epoch  2  train_loss 0.183  val_loss 3.596  val_acc 0.432  val_f1 0.278  (203 s)
+epoch  3  train_loss 0.063  val_loss 4.745  val_acc 0.382  val_f1 0.307  (202 s)
+epoch  4  train_loss 0.017  val_loss 4.727  val_acc 0.395  val_f1 0.300  (201 s)
+epoch  5  train_loss 0.009  val_loss 5.026  val_acc 0.412  val_f1 0.292  (202 s)
+epoch  6  train_loss 0.001  val_loss 4.973  val_acc 0.443  val_f1 0.336  (202 s)
+epoch  7  train_loss 0.000  val_loss 5.041  val_acc 0.439  val_f1 0.332  (202 s)
+epoch  8  train_loss 0.000  val_loss 5.038  val_acc 0.437  val_f1 0.332  (202 s)
+epoch  9  train_loss 0.000  val_loss 5.041  val_acc 0.436  val_f1 0.333  (201 s)
+early stop: no val macro-F1 gain for 3 epochs
+{
+  "best_epoch": 6,
+  "best_val_f1_macro": 0.33587382569455165,
+  "train_minutes": 31.637138926982878,
+  "peak_gpu_mb": 3181.451171875
+}

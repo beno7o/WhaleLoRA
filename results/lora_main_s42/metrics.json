@@ -1,0 +1,16 @@
+{
+  "run": "lora_main_s42",
+  "kind": "lora",
+  "split": "main",
+  "seed": 42,
+  "n_test": 2115,
+  "n_classes": 44,
+  "accuracy": 0.9858156028368794,
+  "f1_macro": 0.9827021224723933,
+  "precision_macro": 0.9841694933125812,
+  "recall_macro": 0.9826893423988008,
+  "best_val_f1_macro": 0.9570886275389565,
+  "trainable_params": 330284,
+  "train_minutes": 36.304879784584045,
+  "peak_gpu_mb": 3181.59814453125
+}

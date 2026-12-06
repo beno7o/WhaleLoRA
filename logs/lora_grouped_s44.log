@@ -1,0 +1,22 @@
+grouped/train: leaving out 1 clip(s) whose first 5.12 s are silent: ['62031002.wav']
+Loading weights:   0%|          | 0/203 [00:00<?, ?it/s]Loading weights:  17%|#6        | 34/203 [00:00<00:00, 317.33it/s]Loading weights:  34%|###4      | 70/203 [00:00<00:00, 321.58it/s]Loading weights: 100%|##########| 203/203 [00:00<00:00, 679.09it/s]
+lora_grouped_s44: 34 classes, train 9501, val 2102, trainable 322,594 of 86,067,524 parameters (0.37 %)
+2026/12/06 18:43:48 INFO mlflow.agent.hint: Load the `mlflow-trace-instrumentation` skill at C:\WORK&UNI\Master\AI Technologies\Homework\repo\.venv\Lib\site-packages\mlflow\assistant\skills\mlflow-trace-instrumentation\SKILL.md before writing any tracing code; it ships with this MLflow install. Set MLFLOW_DISABLE_AGENT_HINT=1 to silence this.
+epoch  1  train_loss 1.306  val_loss 3.104  val_acc 0.382  val_f1 0.290  (203 s)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+epoch  2  train_loss 0.205  val_loss 4.028  val_acc 0.380  val_f1 0.304  (201 s)
+epoch  3  train_loss 0.055  val_loss 4.790  val_acc 0.395  val_f1 0.323  (202 s)
+epoch  4  train_loss 0.019  val_loss 4.188  val_acc 0.433  val_f1 0.316  (202 s)
+epoch  5  train_loss 0.006  val_loss 4.285  val_acc 0.420  val_f1 0.342  (201 s)
+epoch  6  train_loss 0.000  val_loss 4.355  val_acc 0.426  val_f1 0.359  (202 s)
+epoch  7  train_loss 0.000  val_loss 4.389  val_acc 0.430  val_f1 0.360  (201 s)
+epoch  8  train_loss 0.000  val_loss 4.408  val_acc 0.429  val_f1 0.360  (202 s)
+epoch  9  train_loss 0.000  val_loss 4.418  val_acc 0.431  val_f1 0.363  (202 s)
+epoch 10  train_loss 0.000  val_loss 4.422  val_acc 0.431  val_f1 0.362  (201 s)
+{
+  "best_epoch": 9,
+  "best_val_f1_macro": 0.36251018508747335,
+  "train_minutes": 35.12388947407405,
+  "peak_gpu_mb": 3181.451171875
+}
