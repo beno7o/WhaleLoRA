@@ -15,3 +15,5 @@ results/*/probs.npy
 
 .vscode/
 .idea/
+.claude/
+logs/build_cache.log

@@ -1,0 +1,7 @@
+grouped/train: leaving out 1 clip(s) whose first 5.12 s are silent: ['62031002.wav']
+Loading weights:   0%|          | 0/203 [00:00<?, ?it/s]Loading weights:  16%|#6        | 33/203 [00:00<00:00, 325.54it/s]Loading weights:  33%|###2      | 66/203 [00:00<00:00, 206.29it/s]Loading weights:  44%|####4     | 90/203 [00:00<00:00, 215.63it/s]Loading weights: 100%|##########| 203/203 [00:00<00:00, 492.80it/s]
+lora_grouped_s42: 34 classes, train 9501, val 2102, trainable 322,594 of 86,067,524 parameters (0.37 %)
+2026/12/06 17:19:31 INFO mlflow.agent.hint: Load the `mlflow-trace-instrumentation` skill at C:\WORK&UNI\Master\AI Technologies\Homework\repo\.venv\Lib\site-packages\mlflow\assistant\skills\mlflow-trace-instrumentation\SKILL.md before writing any tracing code; it ships with this MLflow install. Set MLFLOW_DISABLE_AGENT_HINT=1 to silence this.
+epoch  1  train_loss 1.298  val_loss 3.172  val_acc 0.379  val_f1 0.279  (619 s)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.

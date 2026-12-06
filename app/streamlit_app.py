@@ -38,8 +38,8 @@ def plot_spectrogram(x: np.ndarray, starts: list[float]) -> plt.Figure:
 
 st.title("🐋 WhaleLoRA")
 st.write("Upload an underwater recording and the model guesses which of the Watkins marine mammal species is "
-         "calling. It is an Audio Spectrogram Transformer adapted with LoRA, trained on recordings it had "
-         "never heard before being tested.")
+         "calling. It is an Audio Spectrogram Transformer adapted with LoRA, and it was tested on whole "
+         "recordings it never heard during training.")
 
 with st.sidebar:
     model_dir = st.text_input("Model folder", str(config.APP_MODEL_DIR))
@@ -59,13 +59,40 @@ with st.sidebar:
     with st.expander("Species it knows"):
         st.write(", ".join(clf.classes))
 
-upload = st.file_uploader("Recording (WAV, FLAC or OGG)", type=["wav", "flac", "ogg"])
-if upload is None:
-    st.info("Waiting for a file. Recordings longer than 5 s are cut into 5.12 s windows and the "
-            f"results averaged (at most {config.MAX_UPLOAD_SECONDS:.0f} s are read).")
-    st.stop()
+@st.cache_data
+def test_clips() -> pd.DataFrame | None:
+    """Held-out test clips of the model's split, if the Watkins audio is on this machine."""
+    split = clf.meta.get("split", "grouped")
+    path = config.SPLITS_DIR / split / "test.csv"
+    if not path.exists() or not config.RAW_DIR.exists():
+        return None
+    return pd.read_csv(path)
 
-data = upload.getvalue()
+
+clips = test_clips()
+sources = ["Upload a file"] + (["Held-out test clip (never heard in training)"] if clips is not None else [])
+source = st.radio("Input", sources, horizontal=True)
+true_label = None
+if source == sources[0]:
+    upload = st.file_uploader("Recording (WAV, FLAC or OGG)", type=["wav", "flac", "ogg"])
+    if upload is None:
+        st.info("Waiting for a file. Recordings longer than 5 s are cut into 5.12 s windows and the "
+                f"results averaged (at most {config.MAX_UPLOAD_SECONDS:.0f} s are read).")
+        st.stop()
+    data = upload.getvalue()
+else:
+    c1, c2 = st.columns(2)
+    species = c1.selectbox("Species", sorted(clips.category.unique()))
+    sub = clips[clips.category == species]
+    name = c2.selectbox("Clip", list(sub.filename))
+    row = sub[sub.filename == name].iloc[0]
+    lost = (f": everything above 8 kHz is removed for the model (it hears 16 kHz audio)"
+            if row.sample_rate > config.SAMPLE_RATE else "")
+    st.caption(f"Recording (tape) {row.recording}, {row.duration_sec:.1f} s, original sample rate "
+               f"{row.sample_rate / 1000:.1f} kHz{lost}")
+    data = (config.RAW_DIR / row.path).read_bytes()
+    true_label = species
+
 if len(data) == 0:
     st.error("The uploaded file is empty.")
     st.stop()
@@ -86,8 +113,13 @@ if pred.confidence < threshold:
                "trained on, or recording conditions it has not heard. Treat the guesses below with care.")
 else:
     st.success(f"Most likely: **{top[0][0]}** ({top[0][1]:.0%})")
+if true_label is not None:
+    rank = [n for n, _ in pred.top(len(clf.classes))].index(true_label) + 1
+    (st.info if rank == 1 else st.error)(f"True species: **{true_label}** (ranked {rank} of {len(clf.classes)})")
 
-st.bar_chart(pd.DataFrame({"probability": [p for _, p in top]}, index=[n for n, _ in top]), horizontal=True)
+st.dataframe(pd.DataFrame({"species": [n for n, _ in top], "probability": [p for _, p in top]}), hide_index=True,
+             column_config={"probability": st.column_config.ProgressColumn(format="percent", min_value=0,
+                                                                           max_value=1)})
 st.pyplot(plot_spectrogram(x, pred.window_starts))
 
 if len(pred.window_starts) > 1:
