@@ -1,0 +1,2 @@
+# keep shell scripts runnable in Git Bash and on Linux
+*.sh text eol=lf

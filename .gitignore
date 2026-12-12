@@ -4,10 +4,15 @@ __pycache__/
 .pytest_cache/
 .env
 
-# data, caches and model weights stay local (see DATA.md / README.md)
+# data and caches stay local (see DATA.md). Of models/, git keeps every run's small files (labels.json,
+# history.csv, configs) and the weights of the app's LoRA adapter and the frozen probe (1.4 MB together).
 data/watkins/
 cache/
-models/
+models/**/*.safetensors
+models/**/*.joblib
+models/**/README.md
+!models/lora_grouped_s42/adapter_model.safetensors
+!models/frozen_grouped/probe.joblib
 mlflow.db
 mlruns/
 mlartifacts/

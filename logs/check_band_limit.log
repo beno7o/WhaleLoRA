@@ -1,0 +1,19 @@
+Loading weights:   0%|          | 0/203 [00:00<?, ?it/s]Loading weights:  29%|██▊       | 58/203 [00:00<00:00, 567.42it/s]Loading weights: 100%|██████████| 203/203 [00:00<00:00, 1230.18it/s]
+           species        limit  clips  says_gray_whale  correct
+      BowheadWhale     original    115            0.000    1.000
+      BowheadWhale  up to 1 kHz    115            0.000    0.104
+      BowheadWhale up to 320 Hz    115            0.000    0.539
+  Fin_FinbackWhale     original     85            0.000    0.988
+  Fin_FinbackWhale  up to 1 kHz     85            0.012    0.965
+  Fin_FinbackWhale up to 320 Hz     85            0.000    1.000
+         GrayWhale     original     10            0.000    0.000
+         GrayWhale  up to 1 kHz     10            0.000    0.000
+         GrayWhale up to 320 Hz     10            0.100    0.100
+     HumpbackWhale     original     93            0.000    0.742
+     HumpbackWhale  up to 1 kHz     93            0.108    0.817
+     HumpbackWhale up to 320 Hz     93            0.032    0.043
+NorthernRightWhale     original     73            0.000    0.836
+NorthernRightWhale  up to 1 kHz     73            0.096    0.384
+NorthernRightWhale up to 320 Hz     73            0.055    0.000 
+written to C:\WORK&UNI\Master\AI Technologies\Homework\repo\results\band_limit_check.csv
+check: 'original' matches the saved test predictions for 100.0% of clips

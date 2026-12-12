@@ -1,0 +1,11 @@
+Loading weights:   0%|          | 0/203 [00:00<?, ?it/s]Loading weights:  23%|██▎       | 47/203 [00:00<00:00, 460.42it/s]Loading weights:  46%|████▋     | 94/203 [00:00<00:00, 449.29it/s]Loading weights: 100%|██████████| 203/203 [00:00<00:00, 964.97it/s]
+{
+  "clips": 200,
+  "mean_pearson": 0.9192,
+  "median_pearson": 0.9234,
+  "top1_agreement": 0.475,
+  "mean_top5_overlap": 0.693,
+  "clips_longer_than_5_12_s": 35,
+  "mean_pearson_longer_clips": 0.9442
+} 
+written to C:\WORK&UNI\Master\AI Technologies\Homework\repo\results\short_input_check.json

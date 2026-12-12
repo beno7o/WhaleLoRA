@@ -24,19 +24,23 @@ intervals, latency and failure cases in [EVALUATION.md](EVALUATION.md).
 | EfficientNet-B0 (önlab reference) | all | 0.658 | 0.484 | – |
 | Perch 2.0 + LR (önlab reference) | probe | 0.722 | 0.543 | – |
 
-¹ measured first, with its audio files read cold from disk; its model step (18 ms) is as fast as the others.
+¹ measured first, most likely with its audio files read cold from disk; its model step alone (18 ms) is close to LoRA's (17 ms).
 
 What I learned:
 
 - **On unseen recordings, LoRA does not beat the frozen baseline** (paired difference −0.006, interval
   −0.047 to +0.044). It is clearly better only when clips from the test recordings were also in training
-  (random split: 0.983 vs 0.933). Its extra capacity learns the recordings, not the species.
-- **LoRA is the better way to fine-tune**: the same or better score than full fine-tuning with 0.37 % of the
-  weights, 36 % less GPU memory (3.2 vs 5.0 GB) and a 1.3 MB file instead of 343 MB. It is not much faster.
-- **Fine-tuned models are overconfident.** Nearly half of LoRA's errors have a probability of 0.9 or more,
-  so the app's low-confidence warning catches 7–14 % of its errors, against 46 % for the frozen model.
-- **Main failure causes:** species with a single training recording, tape-specific conditions (year,
-  equipment, sample rate) and, for some dolphin tapes, the 16 kHz input that removes everything above 8 kHz.
+  (random split: 0.983 vs 0.933). This suggests that its extra capacity mostly learns the recordings, not
+  the species.
+- **LoRA is the cheaper way to fine-tune**: a score at least as good as full fine-tuning (+0.043, interval
+  −0.016 to +0.096) with 0.37 % of the weights, 36 % less GPU memory (3.2 vs 5.0 GB) and a 1.3 MB file
+  instead of 343 MB. It is not much faster.
+- **Fine-tuned models are overconfident.** 34–46 % of LoRA's errors (depending on the seed) have a
+  probability of 0.9 or more, so the app's low-confidence warning catches only 7–14 % of its errors,
+  against 46 % for the frozen model.
+- **Where it fails:** species with a single training recording (mean F1 0.13 for LoRA), a pilot whale
+  test tape that no model handles well, and some dolphin tapes, probably because the 16 kHz input removes
+  everything above 8 kHz. A suspected sample-rate shortcut (gray whale) was tested and not confirmed.
 
 ## Install
 
@@ -52,6 +56,20 @@ copy .env.example .env            # Linux: cp; then set WATKINS_ROOT if the audi
 ```
 
 The pre-trained AST (346 MB) is downloaded from Hugging Face on first use.
+
+## Quick try (no dataset needed)
+
+The trained LoRA adapter (`models/lora_grouped_s42`, 1.3 MB) and the frozen baseline
+(`models/frozen_grouped`) are in the repository, so this works right after the install:
+
+```bash
+python -m src.predict samples/synthetic_upsweeps.wav samples/empty.wav
+streamlit run app/streamlit_app.py      # then upload a file from samples/ or your own recording
+```
+
+The files in `samples/` are synthetic, because WHOI's terms do not allow reposting Watkins audio
+([samples/README.md](samples/README.md)): one sound that runs the whole pipeline (three windows, a
+low-confidence warning, as it is no real animal) and four broken files that must give an error message.
 
 ## Run the app with a trained model
 
@@ -70,8 +88,9 @@ is rare, because they are overconfident (see EVALUATION.md). Command-line versio
 python -m src.predict recording.wav --model models/lora_grouped_s42
 ```
 
-The app loads `APP_MODEL_DIR` (default `models/lora_grouped_s42`). Model weights are not in git (the LoRA
-adapter is 1.3 MB, but it needs the 346 MB base model); train one as below.
+The app loads `APP_MODEL_DIR` (default `models/lora_grouped_s42`). Of the trained weights, only this
+adapter and the frozen probe are in git; the other runs keep their settings and training history in
+`models/<run>/` and can be retrained as below (full fine-tuning would be a 343 MB file).
 
 ## Reproduce the results
 
@@ -104,8 +123,10 @@ pytest
 | --- | --- |
 | `src/` | code (module overview in [docs/architecture.md](docs/architecture.md)) |
 | `app/streamlit_app.py` | web app |
-| `tests/` | smoke tests: audio checks, model shapes, LoRA, inference, CLI errors |
-| `scripts/download_watkins.py` | audio download and check |
+| `tests/` | smoke tests: audio checks, model shapes, LoRA, inference, CLI errors, sample files |
+| `models/` | the app's LoRA adapter and the frozen probe; settings and training history of every run |
+| `samples/` | synthetic sample files ([samples/README.md](samples/README.md)) |
+| `scripts/` | audio download and check, `run_experiments.sh`, the two checks in EVALUATION.md, sample maker |
 | `data/splits/`, `data/reference_onlab/` | split CSVs and önlab reference predictions |
 | `results/` | metrics, predictions, figures of every evaluated model |
 | `logs/` | console output of every experiment run |
@@ -129,11 +150,11 @@ pytest
 | --- | --- | --- |
 | random 70 / 15 / 15 split, 44 species | **grouped split by recording, 34 species** as the main test; the random split is reported as a contrast | my önlab project showed that clips of one tape share conditions, so a random split rewards recognising the tape. It does here too: 0.98 on the random split, 0.48 on unseen recordings. |
 | EfficientNet-B0 trained in this project | EfficientNet-B0 and Perch 2.0 predictions from my önlab project on the same test clips, labelled as references; the in-project comparison is frozen AST vs LoRA vs **full fine-tuning (added)** | retraining the same EfficientNet would repeat önlab work; full fine-tuning answers the more useful question, what LoRA buys over updating every weight |
-| AST's 10 s input | 5.12 s input (position embeddings cut to 512 frames) | 87 % of clips are shorter than 4.65 s; half the input halves the compute. Checked against the original 10 s model on real audio before training. |
-| "full fine-tuning is slow and tight on 8 GB" | full fine-tuning fits in 5.0 GB and is only 20 % slower per epoch | measured; LoRA's real benefits here are memory, storage and less overfitting |
+| AST's 10 s input | 5.12 s input (position embeddings cut to 512 frames) | 88 % of clips are no longer than 5.12 s; the sequence is halved (600 instead of 1,212 patches). On 200 test clips the AudioSet scores correlate at 0.92 with the original input, though the top AudioSet class agrees for only 48 % ([check](results/short_input_check.json)). |
+| "full fine-tuning is slow and tight on 8 GB" | full fine-tuning fits in 5.0 GB and is only 20 % slower per epoch | measured; LoRA's real benefits here are memory and storage |
 | LoRA trains "about 1 %" of the weights | 0.37 % (rank 8 on query and value) | measured |
-| frozen AST with a linear head | logistic regression on the pooled embedding, C chosen on validation | same model class, more stable to fit |
-| a small audio sample in the repository | no audio; tests use synthetic audio | WHOI's terms forbid reposting |
+| frozen AST with a linear head | logistic regression on the pooled embedding, C chosen on validation | same model class; a convex fit with no learning rate or epoch count to choose |
+| a small audio sample in the repository | synthetic sample files and the trained adapter, so the app runs without the dataset | WHOI's terms forbid reposting Watkins audio |
 | optional: MLflow | done (second new framework) | |
 | optional: MobileNet, ResNet, BirdNET, noise test with a "no animal" class | not done | time; listed as limitations in EVALUATION.md |
 | test set of about 2,300 clips | 2,057 clips, 77 recordings | follows from the grouped split |

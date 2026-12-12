@@ -11,8 +11,8 @@ Outline:
    full fine-tuning; MLflow run list.
 3. **Live demo (1:30–3:00).** `streamlit run app/streamlit_app.py`:
    - a held-out killer whale clip, recognised;
-   - a held-out striped dolphin clip recorded at 81.9 kHz: wrong, because everything above 8 kHz is cut
-     off (failure case 3);
+   - a held-out striped dolphin clip recorded at 81.9 kHz (`61024003.wav`): wrong, probably because
+     everything above 8 kHz is cut off (failure case 3);
    - an edge case: an empty or non-audio file gives an error message, not a guess;
    - the per-window table on a longer recording.
 4. **Results (3:00–4:00).** `results/figures/comparison_grouped.png` and the three-split table: LoRA

@@ -24,3 +24,7 @@ for SPLIT in main session; do
   python -m src.evaluate models/frozen_${SPLIT} models/lora_${SPLIT}_s42 --latency 0 2>&1 | tee "logs/evaluate_${SPLIT}.log"
   python -m src.analysis --split "$SPLIT"                            2>&1 | tee "logs/analysis_${SPLIT}.log"
 done
+
+# Two checks behind statements in EVALUATION.md: the shortened input, and failure case 4
+python scripts/check_short_input.py                                  2>&1 | tee logs/check_short_input.log
+python scripts/check_band_limit.py                                   2>&1 | tee logs/check_band_limit.log

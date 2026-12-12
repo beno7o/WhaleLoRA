@@ -31,10 +31,16 @@ No other AI tool was used for this homework.
   - one failure case in the app (a 1961 striped dolphin clip called common dolphin).
 - I did not re-check every number or every line of the analysis code by hand. The numbers not listed above
   come from the scripts in `src/` and the files in `results/`, which anyone can regenerate (README.md).
+- Before submitting, I asked Claude Code to trace every number and statement in the documents back to the
+  result files and the code. It recomputed them, softened the sentences the data did not support, and
+  tested two explanations with new scripts (`scripts/check_short_input.py`, `scripts/check_band_limit.py`).
+  One of them, the sample-rate shortcut for the gray whale, turned out to be wrong, and EVALUATION.md now
+  says so.
 
 ## Earlier work and data
 
 - The data cleaning code and the reference models (EfficientNet-B0, Perch 2.0) are from my önlab project,
   written before this homework and linked in DATA.md. Their predictions are used only as labelled
   reference points.
-- No AI-generated data is used: all training and test data are real Watkins recordings.
+- No AI-generated data is used: all training and test data are real Watkins recordings. The files in
+  `samples/` are synthetic tones made by a script, only for trying the app.

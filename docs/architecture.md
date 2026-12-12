@@ -54,8 +54,10 @@ flowchart TB
 ## Why the input is 5.12 s instead of AST's 10.24 s
 
 AST splits the 128 × T log-mel image into 16 × 16 patches with stride 10, so 1024 frames give a
-12 × 101 patch grid (1,212 tokens). Watkins clips are short (median 1.8 s; 87 % under 4.65 s), so
+12 × 101 patch grid (1,212 tokens). Watkins clips are short (median 1.8 s; 88 % no longer than 5.12 s), so
 most of a 10.24 s input would be padding. With 512 frames the grid is 12 × 50 (600 tokens): the
 first 50 time columns of the pre-trained position embeddings are kept (`shorten_input`), which
-halves the sequence length and the compute. The 5.12 s window also matches the first-window input
-of the önlab EfficientNet (4.65 s) and Perch 2.0 (5 s) models, so the comparison is like-for-like.
+halves the sequence length (and roughly the compute). The 5.12 s window is also close to the
+first-window input of the önlab EfficientNet (4.65 s) and Perch 2.0 (5 s) models, so all models see about
+the same part of each clip (sample rates and pipelines still differ). `scripts/check_short_input.py`
+compares the shortened model with the original on real clips (EVALUATION.md, Limitations).
