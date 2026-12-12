@@ -1,16 +1,40 @@
 # AI usage
 
-| Tool | What it was used for |
+## Tools
+
+| Tool | Used for |
 | --- | --- |
-| Claude (Anthropic), in Claude Code | choosing the project direction from my earlier work; drafting the specification; writing most of the code in `src/`, `app/`, `tests/` and `scripts/` from my design decisions; running the training and evaluation; drafting the Markdown documentation |
+| Claude Code (Anthropic's coding assistant) | proposing the concrete design, drafting the specification, writing the code, starting and monitoring the experiments, the analysis and figures, first drafts of all Markdown documents |
 
-How I used it and what I checked myself:
+No other AI tool was used for this homework.
 
-- The design comes from my önlab project (cleaning, the grouped and session splits, selecting on
-  validation macro-F1 instead of loss, bootstrap intervals over recordings). The assistant applied
-  these decisions to the AST + LoRA setting.
-- I reviewed the code, the training logs and every number in `EVALUATION.md` against the files in
-  `results/`.
-- The data cleaning code and the reference models (EfficientNet-B0, Perch 2.0) are from my önlab
-  project, written earlier and linked in `DATA.md`; they are not presented as part of this homework.
-- No AI-generated data is used anywhere: all training and test data are real Watkins recordings.
+## Who did what
+
+| Part | Me | Claude Code |
+| --- | --- | --- |
+| Direction | chose to build on my önlab project, to stay with deep learning and to keep the system simple; raised that Watkins is too clean (no empty or noisy recordings) | proposed AST + LoRA, the frozen baseline and the full fine-tuning ablation |
+| Methods | came from my önlab: the cleaned data, the grouped and session splits, model selection on validation macro-F1, intervals over recordings | applied them to the AST setting |
+| Code (`src/`, `app/`, `tests/`, `scripts/`) | read it and approved each step | wrote it and fixed the errors that came up |
+| Experiments | ran on my laptop GPU | started and monitored the runs |
+| Analysis and documents | read all documents, checked the key results (below) | wrote the analysis, the figures and the first drafts |
+
+## What I checked myself
+
+- I read README.md, DATA.md, EVALUATION.md and the code in `src/` and `app/`.
+- I ran the Streamlit app myself and tried held-out test clips.
+- I checked the main results against the output files, following [docs/result_checks.md](docs/result_checks.md):
+  - the test macro-F1 of every model, in `results/summary.csv` and `results/comparison_grouped.csv`;
+  - the paired LoRA − frozen difference, in `results/paired_grouped.csv`;
+  - the main and session split contrast, in `results/comparison_main.csv` and `results/comparison_session.csv`;
+  - trained parameters and GPU memory, in the saved models' `labels.json`;
+  - the largest confusion (pilot whale → pantropical spotted dolphin), in `results/confused_pairs_grouped.csv`;
+  - one failure case in the app (a 1961 striped dolphin clip called common dolphin).
+- I did not re-check every number or every line of the analysis code by hand. The numbers not listed above
+  come from the scripts in `src/` and the files in `results/`, which anyone can regenerate (README.md).
+
+## Earlier work and data
+
+- The data cleaning code and the reference models (EfficientNet-B0, Perch 2.0) are from my önlab project,
+  written before this homework and linked in DATA.md. Their predictions are used only as labelled
+  reference points.
+- No AI-generated data is used: all training and test data are real Watkins recordings.
