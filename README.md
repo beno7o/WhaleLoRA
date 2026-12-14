@@ -1,6 +1,6 @@
 # WhaleLoRA: marine mammal sounds with a LoRA-adapted Audio Spectrogram Transformer
 
-AI Technologies homework, BME MSc AI. Máté Benedek Lovas (CSY0C9).
+Course project for AI Technologies (BME, MSc in AI) by Máté Benedek Lovas. Demo video (4:50): https://youtu.be/2omYIv6aP7Q
 
 Passive acoustic monitoring records far more underwater sound than experts can label. WhaleLoRA takes a
 recording and names the marine mammal species calling in it (34 species of the Watkins Marine Mammal
@@ -130,8 +130,7 @@ pytest
 | `data/splits/`, `data/reference_onlab/` | split CSVs and önlab reference predictions |
 | `results/` | metrics, predictions, figures of every evaluated model |
 | `logs/` | console output of every experiment run |
-| [DATA.md](DATA.md), [EVALUATION.md](EVALUATION.md), [AI_USAGE.md](AI_USAGE.md), [VIDEO.md](VIDEO.md) | required documents |
-| [specification.md](specification.md) | the approved specification (changes listed below) |
+| [DATA.md](DATA.md), [EVALUATION.md](EVALUATION.md) | data sources and preparation; full evaluation and failure cases |
 
 ## Technologies
 
@@ -144,9 +143,9 @@ pytest
 | scikit-learn | course | frozen-AST probe, metrics |
 | Streamlit | course | app |
 
-## Changes from the specification
+## Changes from the original plan
 
-| Specification | Now | Why |
+| Original plan | Now | Why |
 | --- | --- | --- |
 | random 70 / 15 / 15 split, 44 species | **grouped split by recording, 34 species** as the main test; the random split is reported as a contrast | my önlab project showed that clips of one tape share conditions, so a random split rewards recognising the tape. It does here too: 0.98 on the random split, 0.48 on unseen recordings. |
 | EfficientNet-B0 trained in this project | EfficientNet-B0 and Perch 2.0 predictions from my önlab project on the same test clips, labelled as references; the in-project comparison is frozen AST vs LoRA vs **full fine-tuning (added)** | retraining the same EfficientNet would repeat önlab work; full fine-tuning answers the more useful question, what LoRA buys over updating every weight |
